@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael | Private Brokerage - Sudoeste Brasília</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #C5A059;
+            --gold-hover: #e0b96b;
+            --dark: #050505;
+            --bg-card: #111111;
+            --white: #ffffff;
+            --gray: #888888;
+            --font-title: 'Cinzel', serif;
+            --font-main: 'Montserrat', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: var(--dark); 
+            color: var(--white); 
+            font-family: var(--font-main); 
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased; 
+        }
+
+        /* --- Header Premium --- */
+        header {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+            padding: 20px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        header h1 { 
+            font-family: var(--font-title); 
+            font-size: clamp(2.5rem, 5vw, 4.5rem); 
+            letter-spacing: 8px; 
+            text-transform: uppercase; 
+            font-weight: 600;
+        }
+        
+        header h1 span { 
+            color: var(--gold); 
+            display: block; 
+            font-size: 0.35em; 
+            letter-spacing: 6px; 
+            margin-top: 10px;
+            font-weight: 400;
+        }
+
+        header p { 
+            margin-top: 20px; 
+            letter-spacing: 4px; 
+            color: var(--gray); 
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Grid Layout --- */
+        .portfolio { 
+            padding: 60px 20px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+            gap: 50px; 
+        }
+
+        /* --- Cartão --- */
+        .card { 
+            background: var(--bg-card); 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            border-color: rgba(197, 160, 89, 0.5);
+        }
+
+        /* --- Slider de Imagens --- */
+        .slider-container { 
+            position: relative; 
+            width: 100%; 
+            height: 480px; 
+            background: #000; 
+            overflow: hidden;
+            cursor: zoom-in; 
+        }
+        
+        /* Aplicado contraste para imagens parecem mais nítidas */
+        .slider-container img { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
+            opacity: 0; 
+            transition: opacity 1s ease-in-out;
+            image-rendering: -webkit-optimize-contrast;
+            filter: contrast(1.05) saturate(1.1); 
+        }
+        
+        .slider-container img.active { opacity: 1; }
+
+        /* --- Vídeo --- */
+        .video-container { position: relative; width: 100%; padding-top: 56.25%; border-bottom: 2px solid var(--gold); }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        /* --- Conteúdo --- */
+        .card-content { padding: 25px; text-align: center; }
+        
+        .card-title { 
+            font-family: var(--font-title); 
+            color: var(--gold); 
+            font-size: 1.3rem; 
+            margin-bottom: 20px; 
+            letter-spacing: 1px;
+        }
+        
+        .card-buttons { display: flex; gap: 15px; }
+        
+        .btn { 
+            flex: 1; 
+            padding: 14px; 
+            text-decoration: none; 
+            text-align: center; 
+            font-weight: 600; 
+            font-size: 0.75rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            transition: 0.3s; 
+            border-radius: 2px;
+        }
+        
+        .btn-primary { background: var(--gold); color: #000; }
+        .btn-primary:hover { background: var(--gold-hover); }
+        
+        .btn-secondary { border: 1px solid var(--gray); color: var(--white); }
+        .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* --- WhatsApp Flutuante --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: #25d366;
+            width: 65px; height: 65px;
+            border-radius: 50%;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 32px; 
+            color: white;
+            z-index: 999; 
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* --- Lightbox de Alta Resolução --- */
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        #lightbox img { 
+            max-width: 95%; 
+            max-height: 95vh; 
+            object-fit: contain; 
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            border: 1px solid #333;
+        }
+
+        #lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #lightbox-close:hover { color: var(--gold); }
+
+        footer { text-align: center; padding: 60px 20px; border-top: 1px solid #222; margin-top: 80px; color: var(--gray); font-size: 0.8rem; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .slider-container { height: 300px; }
+            .whatsapp-float { width: 55px; height: 55px; bottom: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Lightbox de Alta Resolução -->
+<div id="lightbox" onclick="closeLightbox(event)">
+    <span id="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Imagem em alta resolução">
+</div>
+
+<a href="https://wa.me/5561985309658" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<header>
+    <h1>Rafael<span>Private Brokerage</span></h1>
+    <p>Condomínios Sudoeste | Brasília</p>
+</header>
+
+<section class="portfolio">
+    <div class="grid">
+
+        <!-- Imóvel 1: Diamante -->
+        <div class="card">
+            <div class="slider-container" onclick="openLightbox(this)">
+                <img src="https://i.postimg.cc/67qqGZ3Q/IMG-20260302-WA0017.jpg" class="active">
+                <img src="https://i.postimg.cc/CZ55f81d/IMG-20260302-WA0018.jpg">
+                <img src="https://i.postimg.cc/wtrv5Byv/IMG-20260302-WA0019.jpg">
+                <img src="https://i.postimg.cc/mcnD3rzb/IMG-20260302-WA0020.jpg">
+                <img src="https://i.postimg.cc/QBztgM9j/IMG-20260302-WA0021.jpg">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Condomínio Diamante</h3>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Imóvel 2: Rubi -->
+        <div class="card">
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/Dolwptz_wCU"></iframe>
+            </div>
+            <div class="slider-container" onclick="openLightbox(this)">
+                <img src="https://i.postimg.cc/6yhpjc49/IMG-20260302-WA0022.jpg" class="active">
+                <img src="https://i.postimg.cc/GHjm7K8W/IMG-20260302-WA0028.jpg">
+                <img src="https://i.postimg.cc/QHqd4mKr/IMG-20260302-WA0029.jpg">
+                <img src="https://i.postimg.cc/2VxScGLS/IMG-20260302-WA0030.jpg">
+                <img src="https://i.postimg.cc/1fK3CBVm/IMG-20260302-WA0031.jpg">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Condomínio Rubi</h3>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Imóvel 3: Esmeralda -->
+        <div class="card">
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/y4Jm8l1yZ3Q"></iframe>
+            </div>
+            <div class="slider-container" onclick="openLightbox(this)">
+                <img src="https://i.postimg.cc/VSJsNcGc/IMG-20260302-WA0023.jpg" class="active">
+                <img src="https://i.postimg.cc/SXnQKpT0/IMG-20260302-WA0024.jpg">
+                <img src="https://i.postimg.cc/2q1j5fcR/IMG-20260302-WA0025.jpg">
+                <img src="https://i.postimg.cc/kV2M5d1m/IMG-20260302-WA0026.jpg">
+                <img src="https://i.postimg.cc/R3WC0zsZ/IMG-20260302-WA0032.jpg">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Condomínio Esmeralda</h3>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Imóvel 4: Ametista -->
+        <div class="card">
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/5bN-meqw9Gc"></iframe>
+            </div>
+            <div class="slider-container" onclick="openLightbox(this)">
+                <img src="https://i.postimg.cc/bShqLSzw/IMG-20260302-WA0033.jpg" class="active">
+                <img src="https://i.postimg.cc/dZYJnZqD/IMG-20260302-WA0034.jpg">
+                <img src="https://i.postimg.cc/64XBz495/IMG-20260302-WA0035.jpg">
+                <img src="https://i.postimg.cc/H8gT38pV/IMG-20260302-WA0036.jpg">
+                <img src="https://i.postimg.cc/QK3jSKXC/IMG-20260302-WA0038.jpg">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Condomínio Ametista</h3>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>Rafael Private Brokerage • 2026</p>
+</footer>
+
+<script>
+    // --- Slider Automático com Pausa no Hover ---
+    document.querySelectorAll('.slider-container').forEach(slider => {
+        let imgs = slider.querySelectorAll('img');
+        let current = 0;
+        
+        // Função de troca de slide
+        const slide = () => {
+            imgs[current].classList.remove('active');
+            current = (current + 1) % imgs.length;
+            imgs[current].classList.add('active');
+        };
+
+        // Inicia o intervalo
+        let interval = setInterval(slide, 4000);
+
+        // Pausa o slide quando o mouse passa por cima
+        slider.addEventListener('mouseenter', () => {
+            clearInterval(interval);
+        });
+
+        // Retoma quando o mouse sai
+        slider.addEventListener('mouseleave', () => {
+            interval = setInterval(slide, 4000);
+        });
+    });
+
+    // --- Lightbox de Alta Resolução ---
+    function openLightbox(el) {
+        const activeImg = el.querySelector('img.active');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        
+        lightboxImg.src = activeImg.src;
+        lightbox.style.display = 'flex';
+    }
+
+    function closeLightbox(event) {
+        // Fecha apenas se clicar no fundo ou no X
+        if (event) {
+            event.preventDefault(); // Evita comportamentos padrão
+            // Verifica se o clique foi na imagem (isso permite selecionar o texto da imagem se necessário, mas aqui fecha tudo)
+            if(event.target.id === 'lightbox' || event.target.id === 'lightbox-close') {
+                document.getElementById('lightbox').style.display = 'none';
+            }
+        } else {
+             document.getElementById('lightbox').style.display = 'none';
+        }
+    }
+    
+    //Fecha com ESC
+    document.addEventListener('keydown', function(event) {
+        if (event.key === "Escape") {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
